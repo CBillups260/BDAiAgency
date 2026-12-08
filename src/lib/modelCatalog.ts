@@ -107,6 +107,7 @@ export const MODELS: CatalogModel[] = [
   // Nano Banana / Gemini Flash endpoints top out at their native ~1K.
   { id: 'gemini-3-pro-image-preview', name: 'Gemini 3 Pro', provider: 'google', refs: 'multi', maxRes: '4K', bestFor: ['photoreal', 'editing'], features: ['refs', 'hires'], featured: true, direct: true, tier: 3 },
   { id: 'gemini-3.1-flash-image-preview', name: 'Gemini 3.1 Flash', provider: 'google', refs: 'multi', maxRes: '4K', bestFor: ['photoreal', 'fast', 'editing'], features: ['refs', 'hires'], direct: true, tier: 2 },
+  { id: 'google/nano-banana-3', name: 'Nano Banana 3', provider: 'google', refs: 'multi', maxRes: '4K', bestFor: ['photoreal', 'editing', 'typography'], features: ['refs', 'hires'], isNew: true, featured: true, tier: 3 },
   { id: 'google/nano-banana-2.1', name: 'Nano Banana 2.1', provider: 'google', refs: 'multi', maxRes: '4K', bestFor: ['photoreal', 'editing', 'typography'], features: ['refs', 'hires'], isNew: true, featured: true, tier: 3 },
   { id: 'fal-ai/nano-banana-pro', name: 'Nano Banana Pro', provider: 'google', refs: 'multi', maxRes: '4K', bestFor: ['photoreal', 'editing'], features: ['refs', 'hires'], isNew: true, featured: true, tier: 3 },
   { id: 'fal-ai/nano-banana-2', name: 'Nano Banana 2', provider: 'google', refs: 'multi', maxRes: '4K', bestFor: ['photoreal', 'editing'], features: ['refs', 'hires'], isNew: true, tier: 3 },

@@ -102,7 +102,7 @@ function usesResolutionEnum(id: string): boolean {
   // segment exactly rather than by substring.
   return (
     id.includes("nano-banana-pro") ||
-    /nano-banana-2(\.1)?(\/|$)/.test(id) ||
+    /nano-banana-(2(\.1)?|3)(\/|$)/.test(id) ||
     id.includes("grok-imagine-image")
   );
 }
