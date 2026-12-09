@@ -322,6 +322,30 @@ async function urlToImage(
   return { base64: buf.toString("base64"), mimeType };
 }
 
+/** Pull a human-readable reason out of a Fal ApiError's `body.detail`. */
+function falErrorDetail(err: unknown): string | null {
+  const detail = (err as { body?: { detail?: unknown } })?.body?.detail;
+  if (!detail) return null;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    const items = detail as { msg?: string; type?: string; loc?: unknown[] }[];
+    if (items.some((d) => /content_policy/i.test(d?.type ?? ""))) {
+      return (
+        "The model's safety filter blocked this image or prompt. Try a different " +
+        "photo or wording, or switch to another model."
+      );
+    }
+    const msgs = items
+      .map((d) => {
+        const field = Array.isArray(d?.loc) ? d.loc.filter((x) => x !== "body").join(".") : "";
+        return [field, d?.msg].filter(Boolean).join(": ");
+      })
+      .filter(Boolean);
+    return msgs.length ? msgs.join("; ") : null;
+  }
+  return null;
+}
+
 export interface FalImageOptions {
   model: string;
   prompt: string;
@@ -390,6 +414,16 @@ export async function generateFalImage(
       throw new Error(
         `This model isn't available on Fal right now (${endpoint}). Please pick a different model.`,
       );
+    }
+    // Fal's ApiError message is just the HTTP status text ("Unprocessable
+    // Entity"); the real reason (content policy, bad field, oversized image…)
+    // lives in `body.detail`. Surface it so the user sees something actionable.
+    const detail = falErrorDetail(err);
+    if (detail) {
+      console.error(`[fal] ${endpoint} ${status ?? ""}: ${detail}`);
+      const e = new Error(detail) as Error & { status?: number };
+      if (typeof status === "number") e.status = status;
+      throw e;
     }
     throw err;
   }
